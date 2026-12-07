@@ -1,7 +1,7 @@
 import Toybox.WatchUi;
 import Toybox.Lang;
 
-class MainViewDelegate extends WatchUi.BehaviorDelegate {
+class FloodStatusDelegate extends WatchUi.BehaviorDelegate {
     private var _model as FloodDataModel;
 
     function initialize(model as FloodDataModel) {

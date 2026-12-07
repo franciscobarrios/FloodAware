@@ -1,7 +1,7 @@
 import Toybox.Graphics;
 import Toybox.WatchUi;
 
-class MainView extends WatchUi.View {
+class FloodStatusView extends WatchUi.View {
     private var _model as FloodDataModel;
 
     function initialize(model as FloodDataModel) {
@@ -30,7 +30,7 @@ class MainView extends WatchUi.View {
             Graphics.TEXT_JUSTIFY_CENTER
         );
 
-        var discharge = _model.currentDischarge.format("%.0f");
+        var discharge = _model.currentDischarge.format("%.1f");
 
         dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(
@@ -50,7 +50,7 @@ class MainView extends WatchUi.View {
             Graphics.TEXT_JUSTIFY_CENTER
         );
 
-        dc.setColor(Graphics.COLOR_YELLOW, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(_model.riskColor, Graphics.COLOR_TRANSPARENT);
         dc.fillRoundedRectangle(
             (w * 0.15).toNumber(), //x
             (h * 0.75).toNumber(), //y
@@ -59,12 +59,12 @@ class MainView extends WatchUi.View {
             20 //radius
         );
 
-        dc.setColor(Graphics.COLOR_BLACK, Graphics.COLOR_TRANSPARENT);
+        dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
         dc.drawText(
             w * 0.5,
             h * 0.75,
             Graphics.FONT_SMALL,
-            "HIGH SURGE",
+            _model.riskLabel,
             Graphics.TEXT_JUSTIFY_CENTER
         );
     }
